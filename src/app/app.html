@@ -1,0 +1,22 @@
+<header class="topbar">
+  <div class="container bar">
+    <a routerLink="/" class="brand"><span class="logo">S</span> StayDee</a>
+    <nav>
+      <a routerLink="/stays" routerLinkActive="active">ค้นหาที่พัก</a>
+      <a routerLink="/bookings" routerLinkActive="active">
+        การจองของฉัน
+        @if (bookings.activeCount()) { <span class="badge">{{ bookings.activeCount() }}</span> }
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <span>© {{ year }} StayDee — โปรเจคตัวอย่างระบบจองที่พัก (ข้อมูลจำลอง)</span>
+  </div>
+</footer>

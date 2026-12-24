@@ -1,0 +1,54 @@
+:root {
+  --font-body: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  --font-display: 'Noto Serif Thai', Georgia, serif;
+
+  --bg: #fffcf7;
+  --surface: #ffffff;
+  --ink: #1c2b2f;
+  --ink-soft: #5b6b6f;
+  --line: #ebe4d8;
+
+  --sand-100: #f6f0e6;
+  --sand-300: #e8d8bd;
+  --sea-100: #e3f2f1;
+  --sea-300: #9fd0cc;
+  --sea-500: #2a9d97;
+  --sea-700: #0f5c5c;
+  --sun-300: #ffd28a;
+  --sun-500: #f08a24;
+  --sun-600: #d4730f;
+  --danger: #c0392b;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 2px 10px rgba(28, 43, 47, 0.06);
+  --shadow-lg: 0 12px 32px rgba(28, 43, 47, 0.14);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+.container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+input:not([type='checkbox']):not([type='range']), select, textarea {
+  width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink);
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &:focus { outline: none; border-color: var(--sea-500); box-shadow: 0 0 0 3px rgba(42, 157, 151, 0.18); }
+  &.is-invalid { border-color: var(--danger); }
+}
+textarea { resize: vertical; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 600; padding: 11px 22px; border-radius: 999px; border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; transition: background 0.15s, transform 0.1s;
+  &:active:not(:disabled) { transform: translateY(1px); }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+  &.block { width: 100%; }
+}
+.btn-primary { background: var(--sun-500); color: #fff; &:hover:not(:disabled) { background: var(--sun-600); } }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); &:hover { background: var(--sand-100); } }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-link { background: none; border: 0; padding: 0; font: inherit; color: var(--sea-700); font-weight: 600; cursor: pointer; }

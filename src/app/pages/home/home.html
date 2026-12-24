@@ -1,0 +1,39 @@
+<section class="hero">
+  <div class="hero-inner container">
+    <p class="eyebrow">จองตรง ไม่มีค่าธรรมเนียมแอบแฝง</p>
+    <h1>หาที่พักที่ใช่<br />สำหรับทริปถัดไปของคุณ</h1>
+    <p class="lead">โรงแรม รีสอร์ท และพูลวิลล่าคัดสรรทั่วไทย ยืนยันการจองทันที</p>
+    <app-search-bar />
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>จุดหมายยอดนิยม</h2>
+  </div>
+  <div class="dest-grid">
+    @for (d of destinations; track d.name) {
+      <a class="dest" [routerLink]="['/stays']" [queryParams]="{ location: d.name }"
+         [style.background-image]="d.image ? 'url(' + d.image + ')' : null">
+        <span class="dest-name">{{ d.name }}</span>
+        <span class="dest-count">{{ d.count }} ที่พัก</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="container section">
+  <div class="section-head">
+    <h2>ที่พักคะแนนรีวิวสูงสุด</h2>
+    <a routerLink="/stays" class="link">ดูทั้งหมด →</a>
+  </div>
+  <div class="grid">
+    @for (s of featured; track s.id) { <app-stay-card [stay]="s" /> }
+  </div>
+</section>
+
+<section class="container section perks">
+  <div><strong>ยืนยันทันที</strong><p>ได้รหัสการจองภายในไม่กี่วินาที</p></div>
+  <div><strong>ราคาโปร่งใส</strong><p>แสดงค่าบริการและภาษีครบก่อนจ่าย</p></div>
+  <div><strong>ยกเลิกยืดหยุ่น</strong><p>หลายที่พักยกเลิกได้ฟรี</p></div>
+</section>

@@ -1,0 +1,20 @@
+<a class="card" [routerLink]="['/stays', stay().id]" [queryParams]="query()">
+  <div class="photo" [style.background-image]="'url(' + stay().images[0] + ')'">
+    <span class="tag">{{ typeLabel() }}</span>
+    @if (stay().freeCancel) { <span class="tag tag-free">ยกเลิกฟรี</span> }
+  </div>
+  <div class="body">
+    <div class="row">
+      <h3>{{ stay().name }}</h3>
+      <span class="rating">★ {{ stay().rating }}</span>
+    </div>
+    <p class="muted">{{ stay().area }}, {{ stay().province }}</p>
+    <p class="muted small">สูงสุด {{ stay().maxGuests }} คน · {{ stay().bedrooms }} ห้องนอน · {{ stay().reviews | number }} รีวิว</p>
+    <p class="price">
+      <strong>฿{{ stay().pricePerNight | number }}</strong> <span class="muted">/ คืน</span>
+      @if (nights() > 1) {
+        <span class="total muted">รวม {{ nights() }} คืน ฿{{ stay().pricePerNight * nights() | number }}</span>
+      }
+    </p>
+  </div>
+</a>

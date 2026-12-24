@@ -1,0 +1,13 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; }
+.topbar { position: sticky; top: 0; z-index: 10; background: rgba(255, 252, 247, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--sea-700); color: var(--sun-300); display: grid; place-items: center; font-size: 1.1rem; }
+nav { display: flex; gap: 6px;
+  a { position: relative; padding: 8px 14px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    &:hover { background: var(--sand-100); color: var(--ink); }
+    &.active { background: var(--sea-100); color: var(--sea-700); } }
+}
+.badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--sun-500); color: #fff; font-size: 0.72rem; margin-left: 4px; }
+.footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--ink-soft); font-size: 0.85rem; }

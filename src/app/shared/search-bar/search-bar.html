@@ -1,0 +1,26 @@
+<form class="search" [class.compact]="compact()" (ngSubmit)="submit()">
+  <label class="field where">
+    <span>จุดหมายปลายทาง</span>
+    <input name="location" list="destinations" placeholder="จังหวัด ย่าน หรือชื่อที่พัก"
+           [(ngModel)]="location" autocomplete="off" />
+    <datalist id="destinations">
+      @for (d of destinations; track d) { <option [value]="d"></option> }
+    </datalist>
+  </label>
+  <label class="field">
+    <span>เช็คอิน</span>
+    <input type="date" name="checkIn" [min]="minDate" [ngModel]="checkIn()" (ngModelChange)="onCheckInChange($event)" required />
+  </label>
+  <label class="field">
+    <span>เช็คเอาท์</span>
+    <input type="date" name="checkOut" [min]="checkIn()" [(ngModel)]="checkOut" required />
+  </label>
+  <label class="field guests">
+    <span>ผู้เข้าพัก</span>
+    <select name="guests" [(ngModel)]="guests">
+      @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) { <option [ngValue]="n">{{ n }} คน</option> }
+    </select>
+  </label>
+  <button type="submit" class="btn btn-primary">ค้นหาที่พัก</button>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+</form>

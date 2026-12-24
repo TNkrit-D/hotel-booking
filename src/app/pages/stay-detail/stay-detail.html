@@ -1,0 +1,88 @@
+@if (stay(); as s) {
+  <div class="container page">
+    <a routerLink="/stays" [queryParams]="{ checkIn: ci(), checkOut: co(), guests: g() }" class="back">← กลับไปผลการค้นหา</a>
+
+    <header class="head">
+      <div>
+        <span class="type">{{ typeLabel() }}</span>
+        <h1>{{ s.name }}</h1>
+        <p class="muted">★ {{ s.rating }} · {{ s.reviews | number }} รีวิว · {{ s.area }}, {{ s.province }}</p>
+      </div>
+    </header>
+
+    <div class="gallery">
+      <div class="main-photo" [style.background-image]="'url(' + s.images[activeImage()] + ')'"></div>
+      <div class="thumbs">
+        @for (img of s.images; track img; let i = $index) {
+          <button type="button" class="thumb" [class.active]="i === activeImage()"
+                  [style.background-image]="'url(' + img + ')'" (click)="activeImage.set(i)"
+                  [attr.aria-label]="'รูปที่ ' + (i + 1)"></button>
+        }
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="info">
+        <div class="facts">
+          <div><strong>{{ s.maxGuests }}</strong><span>ผู้เข้าพักสูงสุด</span></div>
+          <div><strong>{{ s.bedrooms }}</strong><span>ห้องนอน</span></div>
+          <div><strong>{{ s.freeCancel ? 'ได้' : 'ไม่ได้' }}</strong><span>ยกเลิกฟรี</span></div>
+        </div>
+
+        <h2>เกี่ยวกับที่พัก</h2>
+        <p>{{ s.description }}</p>
+
+        <h2>สิ่งอำนวยความสะดวก</h2>
+        <ul class="amenities">
+          @for (a of s.amenities; track a) { <li>✓ {{ a }}</li> }
+        </ul>
+
+        <h2>นโยบายที่พัก</h2>
+        <ul class="policy">
+          <li>เช็คอินตั้งแต่ 14:00 น. · เช็คเอาท์ก่อน 12:00 น.</li>
+          <li>{{ s.freeCancel ? 'ยกเลิกฟรีก่อนวันเข้าพัก 3 วัน' : 'การจองนี้ไม่สามารถคืนเงินได้' }}</li>
+          <li>ห้ามสูบบุหรี่ภายในห้องพัก</li>
+        </ul>
+      </div>
+
+      <aside class="book-panel">
+        <p class="per-night"><strong>฿{{ s.pricePerNight | number }}</strong> / คืน</p>
+        <div class="dates">
+          <label>
+            <span>เช็คอิน</span>
+            <input type="date" [min]="minDate" [ngModel]="ci()" (ngModelChange)="onCheckInChange($event)" />
+          </label>
+          <label>
+            <span>เช็คเอาท์</span>
+            <input type="date" [min]="ci()" [(ngModel)]="co" />
+          </label>
+        </div>
+        <label class="guests">
+          <span>ผู้เข้าพัก</span>
+          <select [(ngModel)]="g">
+            @for (n of guestOptions(); track n) { <option [ngValue]="n">{{ n }} คน</option> }
+          </select>
+        </label>
+
+        @if (nights() > 0) {
+          <dl class="breakdown">
+            <dt>฿{{ s.pricePerNight | number }} × {{ nights() }} คืน</dt><dd>฿{{ price().subtotal | number }}</dd>
+            <dt>ค่าบริการ 10%</dt><dd>฿{{ price().serviceCharge | number }}</dd>
+            <dt>ภาษีมูลค่าเพิ่ม 7%</dt><dd>฿{{ price().vat | number }}</dd>
+            <dt class="total">ยอดรวม</dt><dd class="total">฿{{ price().total | number }}</dd>
+          </dl>
+        } @else {
+          <p class="warn">กรุณาเลือกวันเช็คเอาท์ให้หลังวันเช็คอิน</p>
+        }
+
+        <button type="button" class="btn btn-primary block" [disabled]="!canBook()" (click)="book()">จองเลย</button>
+        <p class="note">ยังไม่มีการเรียกเก็บเงินในขั้นตอนนี้</p>
+      </aside>
+    </div>
+  </div>
+} @else {
+  <div class="container not-found">
+    <h1>ไม่พบที่พักนี้</h1>
+    <a routerLink="/stays" class="btn btn-primary">ดูที่พักทั้งหมด</a>
+  </div>
+}
