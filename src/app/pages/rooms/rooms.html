@@ -1,0 +1,28 @@
+<div class="search-strip">
+  <div class="container">
+    <app-search-bar compact [initCheckIn]="checkIn()" [initCheckOut]="checkOut()" [initGuests]="guests() || 2" />
+  </div>
+</div>
+
+<div class="container page">
+  <h1>เลือกห้องพัก</h1>
+  @if (hasDates()) {
+    <p class="muted">
+      {{ checkIn() | thaiDate }} – {{ checkOut() | thaiDate }} · {{ nights() }} คืน
+      @if (guests()) { · {{ guests() }} คน }
+      · ว่าง {{ bookableCount() }} จาก {{ rooms().length }} ประเภทห้อง
+    </p>
+  } @else {
+    <p class="muted">เลือกวันเข้าพักด้านบนเพื่อตรวจสอบห้องว่าง</p>
+  }
+
+  @if (hasDates() && bookableCount() === 0) {
+    <div class="full">ขออภัย ห้องเต็มทุกประเภทในวันที่เลือก ลองเปลี่ยนวัน หรือติดต่อที่พักโดยตรง</div>
+  }
+
+  <div class="list">
+    @for (r of rooms(); track r.room.id) {
+      <app-room-card [room]="r.room" [query]="carryQuery()" [nights]="nights()" [available]="r.available" [tooSmall]="r.tooSmall" />
+    }
+  </div>
+</div>

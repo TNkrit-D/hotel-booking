@@ -1,23 +1,30 @@
-export type StayType = 'hotel' | 'resort' | 'villa' | 'apartment';
+export interface Property {
+  name: string;
+  nameEn: string;
+  tagline: string;
+  description: string;
+  address: string;
+  phone: string;
+  email: string;
+  line: string;
+  mapUrl: string;
+  checkInTime: string;
+  checkOutTime: string;
+  heroImage: string;
+  gallery: string[];
+  facilities: string[];
+  policies: string[];
+}
 
-export const STAY_TYPE_LABEL: Record<StayType, string> = {
-  hotel: 'โรงแรม',
-  resort: 'รีสอร์ท',
-  villa: 'วิลล่า',
-  apartment: 'อพาร์ตเมนต์',
-};
-
-export interface Stay {
+export interface RoomType {
   id: string;
   name: string;
-  type: StayType;
-  province: string;
-  area: string;
-  rating: number;
-  reviews: number;
-  pricePerNight: number;
+  sizeSqm: number;
+  bed: string;
   maxGuests: number;
-  bedrooms: number;
+  pricePerNight: number;
+  /** How many physical rooms of this type the property has. */
+  units: number;
   images: string[];
   amenities: string[];
   description: string;
@@ -25,7 +32,6 @@ export interface Stay {
 }
 
 export interface SearchCriteria {
-  location: string;
   checkIn: string;
   checkOut: string;
   guests: number;
@@ -51,10 +57,9 @@ export type BookingStatus = 'confirmed' | 'cancelled';
 
 export interface Booking {
   code: string;
-  stayId: string;
-  stayName: string;
-  stayImage: string;
-  province: string;
+  roomId: string;
+  roomName: string;
+  roomImage: string;
   checkIn: string;
   checkOut: string;
   guests: number;

@@ -1,6 +1,6 @@
 .search {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 0.8fr auto;
+  grid-template-columns: 1fr 1fr 0.8fr auto;
   gap: 4px;
   align-items: stretch;
   background: var(--surface);
@@ -30,7 +30,7 @@
 
 @media (max-width: 860px) {
   .search { grid-template-columns: 1fr 1fr; }
-  .where, .btn { grid-column: 1 / -1; }
+  .btn { grid-column: 1 / -1; }
   .field + .field { border-left: 0; }
   .btn { padding-block: 14px; }
 }

@@ -1,12 +1,12 @@
-@if (stay(); as s) {
+@if (room(); as s) {
   <div class="container page">
-    <a [routerLink]="['/stays', s.id]" [queryParams]="{ checkIn: checkIn(), checkOut: checkOut(), guests: guests() }" class="back">← กลับไปหน้าที่พัก</a>
+    <a [routerLink]="['/rooms', s.id]" [queryParams]="{ checkIn: checkIn(), checkOut: checkOut(), guests: guests() }" class="back">← กลับไปหน้าห้องพัก</a>
     <h1>ยืนยันการจอง</h1>
 
     @if (!validTrip()) {
       <div class="alert">
-        ข้อมูลวันที่หรือจำนวนผู้เข้าพักไม่ถูกต้อง กรุณากลับไปเลือกใหม่
-        <a [routerLink]="['/stays', s.id]" class="btn btn-ghost">เลือกวันใหม่</a>
+        ห้องไม่ว่าง หรือข้อมูลวันที่/จำนวนผู้เข้าพักไม่ถูกต้อง กรุณากลับไปเลือกใหม่
+        <a [routerLink]="['/rooms', s.id]" class="btn btn-ghost">เลือกวันใหม่</a>
       </div>
     } @else {
       <div class="layout">
@@ -47,6 +47,7 @@
           </label>
           @if (invalid('acceptTerms')) { <small class="err">กรุณายอมรับเงื่อนไขก่อนยืนยัน</small> }
 
+          @if (error()) { <p class="err-box">{{ error() }}</p> }
           <button type="submit" class="btn btn-primary block" [disabled]="submitting()">ยืนยันการจอง · ฿{{ price().total | number }}</button>
           <p class="note">ชำระเงินที่ที่พักในวันเช็คอิน</p>
         </form>
@@ -54,7 +55,7 @@
         <aside class="card summary">
           <div class="photo" [style.background-image]="'url(' + s.images[0] + ')'"></div>
           <h3>{{ s.name }}</h3>
-          <p class="muted">{{ s.area }}, {{ s.province }}</p>
+          <p class="muted">{{ property.name }} · {{ s.sizeSqm }} ตร.ม.</p>
           <dl class="trip">
             <dt>เช็คอิน</dt><dd>{{ checkIn() | thaiDate }}</dd>
             <dt>เช็คเอาท์</dt><dd>{{ checkOut() | thaiDate }}</dd>
@@ -72,5 +73,5 @@
     }
   </div>
 } @else {
-  <div class="container page"><h1>ไม่พบที่พักนี้</h1><a routerLink="/stays" class="btn btn-primary">ดูที่พักทั้งหมด</a></div>
+  <div class="container page"><h1>ไม่พบห้องพักนี้</h1><a routerLink="/rooms" class="btn btn-primary">ดูห้องทั้งหมด</a></div>
 }

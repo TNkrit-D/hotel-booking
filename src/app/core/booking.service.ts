@@ -1,9 +1,9 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Booking, GuestInfo, SearchCriteria, Stay } from './models';
+import { Booking, GuestInfo, RoomType, SearchCriteria } from './models';
 import { calcPrice } from './pricing';
 import { nightsBetween } from './date-utils';
 
-const STORAGE_KEY = 'hotel-booking.bookings';
+const STORAGE_KEY = 'baansuan.bookings';
 
 /** Keeps bookings in localStorage. Swap for an API when a backend exists. */
 @Injectable({ providedIn: 'root' })
@@ -13,19 +13,29 @@ export class BookingService {
   readonly bookings = this._bookings.asReadonly();
   readonly activeCount = computed(() => this._bookings().filter((b) => b.status === 'confirmed').length);
 
-  create(stay: Stay, criteria: SearchCriteria, guest: GuestInfo): Booking {
+  /** Rooms of this type still free for every night between checkIn and checkOut. */
+  availableUnits(room: RoomType, checkIn: string, checkOut: string): number {
+    if (!checkIn || !checkOut || checkOut <= checkIn) return room.units;
+    const taken = this._bookings().filter(
+      (b) => b.status === 'confirmed' && b.roomId === room.id && b.checkIn < checkOut && b.checkOut > checkIn,
+    ).length;
+    return Math.max(0, room.units - taken);
+  }
+
+  /** Returns null when the room is no longer available. */
+  create(room: RoomType, criteria: SearchCriteria, guest: GuestInfo): Booking | null {
+    if (this.availableUnits(room, criteria.checkIn, criteria.checkOut) < 1) return null;
     const nights = nightsBetween(criteria.checkIn, criteria.checkOut);
     const booking: Booking = {
       code: this.newCode(),
-      stayId: stay.id,
-      stayName: stay.name,
-      stayImage: stay.images[0],
-      province: stay.province,
+      roomId: room.id,
+      roomName: room.name,
+      roomImage: room.images[0],
       checkIn: criteria.checkIn,
       checkOut: criteria.checkOut,
       guests: criteria.guests,
       guest,
-      price: calcPrice(stay.pricePerNight, nights),
+      price: calcPrice(room.pricePerNight, nights),
       status: 'confirmed',
       createdAt: new Date().toISOString(),
     };
@@ -52,7 +62,7 @@ export class BookingService {
 
   private newCode(): string {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    let code = 'BK';
+    let code = 'BS';
     for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
     return code;
   }

@@ -1,7 +1,7 @@
 .page { padding-block: 24px 64px; }
 .back { color: var(--sea-700); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
 .head { margin: 14px 0 18px; }
-.type { font-size: 0.8rem; font-weight: 600; color: var(--sea-700); background: var(--sea-100); padding: 3px 10px; border-radius: 999px; }
+
 h1 { margin: 8px 0 4px; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .muted { color: var(--ink-soft); margin: 0; }
 
@@ -46,3 +46,5 @@ label { display: flex; flex-direction: column; gap: 4px; span { font-size: 0.78r
   .gallery { grid-template-columns: 1fr; }
   .thumbs { flex-direction: row; height: 70px; }
 }
+.avail { color: var(--sea-700); font-weight: 600; font-size: 0.9rem; margin: 16px 0 0; }
+.breakdown { margin-top: 10px; }

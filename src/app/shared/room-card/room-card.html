@@ -1,0 +1,32 @@
+<article class="card" [class.soldout]="!bookable()">
+  <a class="photo" [routerLink]="['/rooms', room().id]" [queryParams]="query()"
+     [style.background-image]="'url(' + room().images[0] + ')'">
+    @if (room().freeCancel) { <span class="tag">ยกเลิกฟรี</span> }
+  </a>
+  <div class="body">
+    <h3><a [routerLink]="['/rooms', room().id]" [queryParams]="query()">{{ room().name }}</a></h3>
+    <p class="muted">{{ room().sizeSqm }} ตร.ม. · สูงสุด {{ room().maxGuests }} คน · {{ room().bed }}</p>
+    <ul class="amenities">
+      @for (a of room().amenities.slice(0, 4); track a) { <li>{{ a }}</li> }
+    </ul>
+    <p class="desc">{{ room().description }}</p>
+  </div>
+  <div class="side">
+    @if (available() === 0) {
+      <span class="avail none">เต็มในวันที่เลือก</span>
+    } @else if (tooSmall()) {
+      <span class="avail none">รองรับสูงสุด {{ room().maxGuests }} คน</span>
+    } @else if (available() !== null && available()! <= 2) {
+      <span class="avail low">เหลือ {{ available() }} ห้องสุดท้าย</span>
+    } @else if (available() !== null) {
+      <span class="avail ok">ว่าง</span>
+    }
+    <p class="price"><strong>฿{{ room().pricePerNight | number }}</strong><span class="muted"> / คืน</span></p>
+    @if (nights() > 0) {
+      <p class="muted small">{{ nights() }} คืน ฿{{ room().pricePerNight * nights() | number }} (ยังไม่รวมภาษี)</p>
+    }
+    <a class="btn btn-primary" [class.disabled]="!bookable()" [routerLink]="['/rooms', room().id]" [queryParams]="query()">
+      {{ bookable() ? 'เลือกห้องนี้' : 'ดูรายละเอียด' }}
+    </a>
+  </div>
+</article>

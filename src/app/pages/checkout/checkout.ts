@@ -3,7 +3,7 @@ import { DecimalPipe } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { BookingService } from '../../core/booking.service';
-import { StayService } from '../../core/stay.service';
+import { RoomService } from '../../core/room.service';
 import { nightsBetween, today } from '../../core/date-utils';
 import { calcPrice } from '../../core/pricing';
 import { ThaiDatePipe } from '../../core/thai-date.pipe';
@@ -15,7 +15,7 @@ import { ThaiDatePipe } from '../../core/thai-date.pipe';
   styleUrl: './checkout.scss',
 })
 export class Checkout {
-  private readonly stayService = inject(StayService);
+  private readonly roomService = inject(RoomService);
   private readonly bookingService = inject(BookingService);
   private readonly router = inject(Router);
   private readonly fb = inject(NonNullableFormBuilder);
@@ -25,15 +25,21 @@ export class Checkout {
   readonly checkOut = input('');
   readonly guests = input(1, { transform: numberAttribute });
 
-  readonly stay = computed(() => this.stayService.getById(this.id()));
+  readonly property = this.roomService.property;
+  readonly room = computed(() => this.roomService.getById(this.id()));
+  readonly available = computed(() => {
+    const r = this.room();
+    return r ? this.bookingService.availableUnits(r, this.checkIn(), this.checkOut()) : 0;
+  });
   readonly nights = computed(() => nightsBetween(this.checkIn(), this.checkOut()));
-  readonly price = computed(() => calcPrice(this.stay()?.pricePerNight ?? 0, this.nights()));
+  readonly price = computed(() => calcPrice(this.room()?.pricePerNight ?? 0, this.nights()));
   readonly validTrip = computed(() => {
-    const s = this.stay();
-    return !!s && this.nights() > 0 && this.checkIn() >= today() && this.guests() >= 1 && this.guests() <= s.maxGuests;
+    const s = this.room();
+    return !!s && this.nights() > 0 && this.checkIn() >= today() && this.guests() >= 1 && this.guests() <= s.maxGuests && this.available() > 0;
   });
 
   readonly submitting = signal(false);
+  readonly error = signal('');
 
   readonly form = this.fb.group({
     firstName: ['', [Validators.required, Validators.maxLength(60)]],
@@ -50,18 +56,23 @@ export class Checkout {
   }
 
   submit(): void {
-    const stay = this.stay();
-    if (this.form.invalid || !stay || !this.validTrip()) {
+    const room = this.room();
+    if (this.form.invalid || !room || !this.validTrip()) {
       this.form.markAllAsTouched();
       return;
     }
     this.submitting.set(true);
     const { acceptTerms, ...guest } = this.form.getRawValue();
     const booking = this.bookingService.create(
-      stay,
-      { location: stay.province, checkIn: this.checkIn(), checkOut: this.checkOut(), guests: this.guests() },
+      room,
+      { checkIn: this.checkIn(), checkOut: this.checkOut(), guests: this.guests() },
       guest,
     );
+    if (!booking) {
+      this.submitting.set(false);
+      this.error.set('ขออภัย ห้องประเภทนี้เพิ่งถูกจองเต็มในวันที่เลือก กรุณาเลือกวันหรือห้องอื่น');
+      return;
+    }
     this.router.navigate(['/bookings'], { queryParams: { new: booking.code } });
   }
 }
