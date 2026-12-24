@@ -4,7 +4,7 @@
       <div class="check">✓</div>
       <div>
         <strong>จองสำเร็จ! รหัสการจองของคุณคือ <span class="code">{{ b.code }}</span></strong>
-        <p>{{ b.stayName }} · {{ b.checkIn | thaiDate }} – {{ b.checkOut | thaiDate }} · ส่งรายละเอียดไปที่ {{ b.guest.email }} แล้ว</p>
+        <p>{{ b.roomName }} · {{ b.checkIn | thaiDate }} – {{ b.checkOut | thaiDate }} · ส่งรายละเอียดไปที่ {{ b.guest.email }} แล้ว</p>
       </div>
     </div>
   }
@@ -21,14 +21,14 @@
 
   @for (b of list(); track b.code) {
     <article class="booking" [class.cancelled]="b.status === 'cancelled'">
-      <a class="photo" [routerLink]="['/stays', b.stayId]" [style.background-image]="'url(' + b.stayImage + ')'"></a>
+      <a class="photo" [routerLink]="['/rooms', b.roomId]" [style.background-image]="'url(' + b.roomImage + ')'"></a>
       <div class="info">
         <div class="top">
           <span class="code">{{ b.code }}</span>
           <span class="status" [class.off]="b.status === 'cancelled'">{{ b.status === 'confirmed' ? 'ยืนยันแล้ว' : 'ยกเลิกแล้ว' }}</span>
         </div>
-        <h3><a [routerLink]="['/stays', b.stayId]">{{ b.stayName }}</a></h3>
-        <p class="muted">{{ b.province }}</p>
+        <h3><a [routerLink]="['/rooms', b.roomId]">{{ b.roomName }}</a></h3>
+        
         <p>{{ b.checkIn | thaiDate }} → {{ b.checkOut | thaiDate }} · {{ b.price.nights }} คืน · {{ b.guests }} คน</p>
         <p class="muted small">ผู้จอง: {{ b.guest.firstName }} {{ b.guest.lastName }} · {{ b.guest.phone }}</p>
       </div>
@@ -50,7 +50,7 @@
   } @empty {
     <div class="empty">
       <p><strong>ยังไม่มีรายการในหมวดนี้</strong></p>
-      <a routerLink="/stays" class="btn btn-primary">ค้นหาที่พัก</a>
+      <a routerLink="/rooms" class="btn btn-primary">จองห้องพัก</a>
     </div>
   }
 </div>

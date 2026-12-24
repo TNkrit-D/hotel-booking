@@ -1,12 +1,13 @@
 <header class="topbar">
   <div class="container bar">
-    <a routerLink="/" class="brand"><span class="logo">S</span> StayDee</a>
+    <a routerLink="/" class="brand"><span class="logo">{{ property.name.charAt(0) }}</span> {{ property.name }}</a>
     <nav>
-      <a routerLink="/stays" routerLinkActive="active">ค้นหาที่พัก</a>
+      <a routerLink="/rooms" routerLinkActive="active">ห้องพัก</a>
       <a routerLink="/bookings" routerLinkActive="active">
         การจองของฉัน
         @if (bookings.activeCount()) { <span class="badge">{{ bookings.activeCount() }}</span> }
       </a>
+      <a routerLink="/rooms" class="cta">จองเลย</a>
     </nav>
   </div>
 </header>
@@ -16,7 +17,14 @@
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <span>© {{ year }} StayDee — โปรเจคตัวอย่างระบบจองที่พัก (ข้อมูลจำลอง)</span>
+  <div class="container foot">
+    <div>
+      <strong>{{ property.name }}</strong>
+      <p>{{ property.address }}</p>
+    </div>
+    <div>
+      <p>โทร {{ property.phone }} · LINE {{ property.line }}</p>
+      <p>© {{ year }} {{ property.name }} · ระบบจองห้องพักตรง</p>
+    </div>
   </div>
 </footer>

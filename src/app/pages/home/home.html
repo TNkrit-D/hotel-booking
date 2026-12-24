@@ -1,39 +1,67 @@
-<section class="hero">
+<section class="hero" [style.--hero]="'url(' + property.heroImage + ')'">
   <div class="hero-inner container">
-    <p class="eyebrow">จองตรง ไม่มีค่าธรรมเนียมแอบแฝง</p>
-    <h1>หาที่พักที่ใช่<br />สำหรับทริปถัดไปของคุณ</h1>
-    <p class="lead">โรงแรม รีสอร์ท และพูลวิลล่าคัดสรรทั่วไทย ยืนยันการจองทันที</p>
+    <p class="eyebrow">{{ property.nameEn }}</p>
+    <h1>{{ property.name }}</h1>
+    <p class="lead">{{ property.tagline }}</p>
     <app-search-bar />
+    <p class="direct">จองตรงกับที่พัก ราคาดีที่สุด ไม่มีค่าธรรมเนียมเอเจนซี่ · ห้องเริ่มต้น ฿{{ startingPrice | number }} / คืน</p>
+  </div>
+</section>
+
+<section class="container section about">
+  <div>
+    <h2>ยินดีต้อนรับสู่{{ property.name }}</h2>
+    <p>{{ property.description }}</p>
+    <ul class="facts">
+      <li><strong>{{ property.checkInTime }}</strong><span>เช็คอิน</span></li>
+      <li><strong>{{ property.checkOutTime }}</strong><span>เช็คเอาท์</span></li>
+      <li><strong>{{ rooms.length }}</strong><span>ประเภทห้อง</span></li>
+    </ul>
+  </div>
+  <div class="gallery">
+    @for (g of property.gallery; track g) { <div class="g" [style.background-image]="'url(' + g + ')'"></div> }
   </div>
 </section>
 
 <section class="container section">
   <div class="section-head">
-    <h2>จุดหมายยอดนิยม</h2>
+    <h2>ห้องพักของเรา</h2>
+    <a routerLink="/rooms" class="link">ดูห้องว่างทั้งหมด →</a>
   </div>
-  <div class="dest-grid">
-    @for (d of destinations; track d.name) {
-      <a class="dest" [routerLink]="['/stays']" [queryParams]="{ location: d.name }"
-         [style.background-image]="d.image ? 'url(' + d.image + ')' : null">
-        <span class="dest-name">{{ d.name }}</span>
-        <span class="dest-count">{{ d.count }} ที่พัก</span>
+  <div class="rooms">
+    @for (r of rooms; track r.id) {
+      <a class="room" [routerLink]="['/rooms', r.id]">
+        <div class="room-photo" [style.background-image]="'url(' + r.images[0] + ')'"></div>
+        <div class="room-body">
+          <h3>{{ r.name }}</h3>
+          <p class="muted">{{ r.sizeSqm }} ตร.ม. · สูงสุด {{ r.maxGuests }} คน</p>
+          <p class="price">เริ่มต้น <strong>฿{{ r.pricePerNight | number }}</strong> / คืน</p>
+        </div>
       </a>
     }
   </div>
 </section>
 
-<section class="container section">
-  <div class="section-head">
-    <h2>ที่พักคะแนนรีวิวสูงสุด</h2>
-    <a routerLink="/stays" class="link">ดูทั้งหมด →</a>
-  </div>
-  <div class="grid">
-    @for (s of featured; track s.id) { <app-stay-card [stay]="s" /> }
-  </div>
+<section class="container section facilities">
+  <h2>สิ่งอำนวยความสะดวก</h2>
+  <ul>
+    @for (f of property.facilities; track f) { <li>✓ {{ f }}</li> }
+  </ul>
 </section>
 
-<section class="container section perks">
-  <div><strong>ยืนยันทันที</strong><p>ได้รหัสการจองภายในไม่กี่วินาที</p></div>
-  <div><strong>ราคาโปร่งใส</strong><p>แสดงค่าบริการและภาษีครบก่อนจ่าย</p></div>
-  <div><strong>ยกเลิกยืดหยุ่น</strong><p>หลายที่พักยกเลิกได้ฟรี</p></div>
+<section class="container section contact" id="contact">
+  <div>
+    <h2>การเดินทางและติดต่อ</h2>
+    <p>{{ property.address }}</p>
+    <p>โทร <a [href]="'tel:' + property.phone">{{ property.phone }}</a> · LINE {{ property.line }}</p>
+    <p>อีเมล <a [href]="'mailto:' + property.email">{{ property.email }}</a></p>
+    <a class="btn btn-ghost" [href]="property.mapUrl" target="_blank" rel="noopener">เปิดแผนที่</a>
+  </div>
+  <div class="policies">
+    <h3>นโยบายที่พัก</h3>
+    <ul>
+      <li>เช็คอินตั้งแต่ {{ property.checkInTime }} น. · เช็คเอาท์ก่อน {{ property.checkOutTime }} น.</li>
+      @for (p of property.policies; track p) { <li>{{ p }}</li> }
+    </ul>
+  </div>
 </section>

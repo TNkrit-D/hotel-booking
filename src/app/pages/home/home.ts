@@ -1,23 +1,19 @@
 import { Component, inject } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { StayService } from '../../core/stay.service';
-import { POPULAR_DESTINATIONS } from '../../core/stays.data';
+import { RoomService } from '../../core/room.service';
 import { SearchBar } from '../../shared/search-bar/search-bar';
-import { StayCard } from '../../shared/stay-card/stay-card';
 
 @Component({
   selector: 'app-home',
-  imports: [SearchBar, StayCard, RouterLink],
+  imports: [SearchBar, RouterLink, DecimalPipe],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
-  private readonly stays = inject(StayService);
+  private readonly roomService = inject(RoomService);
 
-  readonly featured = this.stays.featured(4);
-  readonly destinations = POPULAR_DESTINATIONS.map((name) => ({
-    name,
-    count: this.stays.search({ location: name }).length,
-    image: this.stays.search({ location: name })[0]?.images[0],
-  }));
+  readonly property = this.roomService.property;
+  readonly rooms = this.roomService.all();
+  readonly startingPrice = this.roomService.startingPrice();
 }

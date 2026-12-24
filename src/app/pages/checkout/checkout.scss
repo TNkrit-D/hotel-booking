@@ -27,3 +27,4 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; font-size: 0
   .summary { position: static; order: -1; }
   .row { grid-template-columns: 1fr; }
 }
+.err-box { margin: 0; background: #fde8e8; color: var(--danger); padding: 10px 14px; border-radius: var(--radius); font-size: 0.9rem; }

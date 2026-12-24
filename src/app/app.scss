@@ -11,3 +11,5 @@ nav { display: flex; gap: 6px;
 }
 .badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--sun-500); color: #fff; font-size: 0.72rem; margin-left: 4px; }
 .footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--ink-soft); font-size: 0.85rem; }
+nav a.cta { background: var(--sun-500); color: #fff; &:hover { background: var(--sun-600); color: #fff; } }
+.foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; p { margin: 4px 0 0; } }
